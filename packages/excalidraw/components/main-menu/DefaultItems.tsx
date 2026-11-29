@@ -6,6 +6,7 @@ import type { Theme } from "@excalidraw/element/types";
 
 import {
   actionClearCanvas,
+  actionCopyCanvasStats,
   actionLoadScene,
   actionSaveToActiveFile,
   actionShortcuts,
@@ -47,6 +48,7 @@ import {
   emptyIcon,
 } from "../icons";
 import {
+  abacusIcon,
   boltIcon,
   DeviceDesktopIcon,
   ExportIcon,
@@ -227,6 +229,23 @@ export const ClearCanvas = () => {
   );
 };
 ClearCanvas.displayName = "ClearCanvas";
+
+export const CopyCanvasStats = () => {
+  const { t } = useI18n();
+  const actionManager = useExcalidrawActionManager();
+
+  return (
+    <DropdownMenuItem
+      icon={abacusIcon}
+      onSelect={() => actionManager.executeAction(actionCopyCanvasStats)}
+      data-testid="copy-canvas-stats-button"
+      aria-label={t("labels.copyCanvasStats")}
+    >
+      {t("labels.copyCanvasStats")}
+    </DropdownMenuItem>
+  );
+};
+CopyCanvasStats.displayName = "CopyCanvasStats";
 
 export const ToggleTheme = (
   props:
