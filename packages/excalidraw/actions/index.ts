@@ -91,5 +91,6 @@ export { actionToggleElementLock } from "./actionElementLock";
 export { actionToggleLinearEditor } from "./actionLinearEditor";
 
 export { actionToggleSearchMenu } from "./actionToggleSearchMenu";
+export { actionCopyCanvasStats } from "./actionCopyCanvasStats";
 
 export { actionToggleCropEditor } from "./actionCropEditor";
