@@ -1,3 +1,5 @@
+import type { SocketId } from "@excalidraw/excalidraw/types";
+
 // time constants (ms)
 export const SAVE_TO_LOCAL_STORAGE_TIMEOUT = 300;
 export const INITIAL_SCENE_UPDATE_TIMEOUT = 5000;
@@ -18,7 +20,19 @@ export const WS_EVENTS = {
   SERVER: "server-broadcast",
   USER_FOLLOW_CHANGE: "user-follow",
   USER_FOLLOW_ROOM_CHANGE: "user-follow-room-change",
+  ROOM_REACTION: "room-reaction",
 } as const;
+
+// Must match ALLOWED_REACTIONS in excalidraw-room src/reactions.ts
+export const ROOM_REACTIONS = ["👍", "❤️", "😂", "🎉", "👀"] as const;
+
+export type Reaction = typeof ROOM_REACTIONS[number];
+
+// Relayed by the room server to the other sockets in the room
+export type RoomReaction = {
+  socketId: SocketId;
+  emoji: Reaction;
+};
 
 export enum WS_SUBTYPES {
   INVALID_RESPONSE = "INVALID_RESPONSE",

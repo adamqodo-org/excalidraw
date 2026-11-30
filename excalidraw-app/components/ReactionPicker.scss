@@ -1,0 +1,38 @@
+.excalidraw {
+  .reaction-picker {
+    position: relative;
+  }
+
+  .reaction-picker__trigger,
+  .reaction-picker__option {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1.125rem;
+    line-height: 1;
+    padding: 0.5rem;
+    border-radius: var(--border-radius-lg);
+
+    &:hover {
+      background: var(--button-hover-bg);
+    }
+  }
+
+  .reaction-picker__trigger {
+    background: var(--island-bg-color);
+    box-shadow: var(--shadow-island);
+  }
+
+  .reaction-picker__menu {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    right: 0;
+    display: flex;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border-radius: var(--border-radius-lg);
+    background: var(--island-bg-color);
+    box-shadow: var(--shadow-island);
+    z-index: var(--zIndex-popup);
+  }
+}
