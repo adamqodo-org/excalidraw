@@ -146,6 +146,7 @@ import "./index.scss";
 
 import { ExcalidrawPlusPromoBanner } from "./components/ExcalidrawPlusPromoBanner";
 import { AppSidebar } from "./components/AppSidebar";
+import { ReactionPicker } from "./components/ReactionPicker";
 
 import type { CollabAPI } from "./collab/Collab";
 
@@ -966,6 +967,9 @@ const ExcalidrawWrapper = () => {
               )}
 
               {collabError.message && <CollabError collabError={collabError} />}
+              {isCollaborating && (
+                <ReactionPicker onReact={collabAPI.sendReaction} />
+              )}
               <LiveCollaborationTrigger
                 isCollaborating={isCollaborating}
                 onSelect={() =>

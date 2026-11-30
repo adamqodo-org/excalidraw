@@ -90,6 +90,8 @@ import { resetBrowserStateVersions } from "../data/tabSync";
 import { collabErrorIndicatorAtom } from "./CollabError";
 import Portal from "./Portal";
 
+import type { Reaction, RoomReaction } from "../app_constants";
+
 import type {
   SocketUpdateDataSource,
   SyncableExcalidrawElement,
@@ -122,6 +124,7 @@ export interface CollabAPI {
   setUsername: CollabInstance["setUsername"];
   getUsername: CollabInstance["getUsername"];
   getActiveRoomLink: CollabInstance["getActiveRoomLink"];
+  sendReaction: CollabInstance["sendReaction"];
   setCollabError: CollabInstance["setErrorDialog"];
 }
 
@@ -237,6 +240,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
       setUsername: this.setUsername,
       getUsername: this.getUsername,
       getActiveRoomLink: this.getActiveRoomLink,
+      sendReaction: this.sendReaction,
       setCollabError: this.setErrorDialog,
     };
 
@@ -698,6 +702,17 @@ class Collab extends PureComponent<CollabProps, CollabState> {
       },
     );
 
+    this.portal.socket.on(
+      WS_EVENTS.ROOM_REACTION,
+      ({ socketId, emoji }: RoomReaction) => {
+        const username =
+          this.collaborators.get(socketId)?.username || t("labels.someone");
+        this.excalidrawAPI.setToast({
+          message: t("toast.reactionReceived", { username, emoji }),
+        });
+      },
+    );
+
     this.initializeIdleDetector();
 
     this.setActiveRoomLink(window.location.href);
@@ -998,6 +1013,20 @@ class Collab extends PureComponent<CollabProps, CollabState> {
   };
 
   getActiveRoomLink = () => this.state.activeRoomLink;
+
+  sendReaction = (emoji: Reaction) => {
+    if (!this.portal.isOpen()) {
+      return;
+    }
+    this.portal.socket!.emit(
+      WS_EVENTS.ROOM_REACTION,
+      this.portal.roomId,
+      emoji,
+    );
+    this.excalidrawAPI.setToast({
+      message: t("toast.reactionSent", { emoji }),
+    });
+  };
 
   setErrorIndicator = (errorMessage: string | null) => {
     appJotaiStore.set(collabErrorIndicatorAtom, {
