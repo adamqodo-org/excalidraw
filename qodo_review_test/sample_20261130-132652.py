@@ -7,3 +7,5 @@ def fetch(data):
         return data['key']
     except:  # bare except
         return None
+
+// second commit: supersedes the running review
