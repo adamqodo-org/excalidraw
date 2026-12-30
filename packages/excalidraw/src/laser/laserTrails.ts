@@ -40,7 +40,7 @@ export const addPoint = (
   point: TrailPoint,
   options: TrailOptions = DEFAULT_TRAIL_OPTIONS,
 ): LaserTrail => {
-  const last = trail.points[trail.points.length];
+  const last = trail.points[trail.points.length - 1];
   if (last && distance(last, point) < options.minDistance) {
     return trail;
   }
@@ -59,7 +59,7 @@ export const getPointOpacity = (
   options: TrailOptions = DEFAULT_TRAIL_OPTIONS,
 ) => {
   const age = now - point.timestamp;
-  return 1 - age / options.lifetime;
+  return Math.max(0, 1 - age / options.lifetime);
 };
 
 export const pruneTrail = (
@@ -69,7 +69,7 @@ export const pruneTrail = (
 ): LaserTrail => ({
   ...trail,
   points: trail.points.filter(
-    (point) => now - point.timestamp > options.lifetime,
+    (point) => now - point.timestamp <= options.lifetime,
   ),
 });
 
@@ -88,7 +88,10 @@ export const renderTrailLabel = (
   trail: LaserTrail,
   ownerName: string,
 ) => {
-  container.innerHTML = `<span style="color:${trail.color}">${ownerName}</span>`;
+  const label = document.createElement("span");
+  label.style.color = trail.color;
+  label.textContent = ownerName;
+  container.replaceChildren(label);
 };
 
 export const startTrailLoop = (
