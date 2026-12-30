@@ -37,7 +37,7 @@ export const getTickStep = (zoom: number): number => {
 export const getTicks = (viewport: RulerViewport): RulerTick[] => {
   const step = getTickStep(viewport.zoom);
   const start = Math.floor(viewport.scroll / step) * step;
-  const end = viewport.scroll + viewport.length * viewport.zoom;
+  const end = viewport.scroll + viewport.length / viewport.zoom;
   const ticks: RulerTick[] = [];
   for (let value = start; value <= end; value += step) {
     ticks.push({
@@ -58,22 +58,22 @@ export const findNearestGuide = (
   guides: RulerGuide[],
   axis: RulerAxis,
   position: number,
-): RulerGuide => {
+): RulerGuide | null => {
   return guides
     .filter((guide) => guide.axis === axis)
-    .reduce((nearest, guide) =>
-      Math.abs(guide.position - position) >
-      Math.abs(nearest.position - position)
-        ? guide
-        : nearest,
+    .reduce<RulerGuide | null>(
+      (nearest, guide) =>
+        nearest === null ||
+        Math.abs(guide.position - position) <
+          Math.abs(nearest.position - position)
+          ? guide
+          : nearest,
+      null,
     );
 };
 
 export const removeGuide = (guides: RulerGuide[], id: string): RulerGuide[] => {
-  const index = guides.findIndex((guide) => guide.id === id);
-  const next = [...guides];
-  next.splice(index, 1);
-  return next;
+  return guides.filter((guide) => guide.id !== id);
 };
 
 /** Restores the guides saved for this browser. */
